@@ -4,298 +4,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080711">
 <title>TRADE WITH KUNAL</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  min-height: 100vh;
-  background: #080711;
-  color: white;
-  font-family: 'Poppins', sans-serif;
-  overflow-x: hidden;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+    background: #080b16;
 }
+
+/* Animated background */
 
 .background {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background:
-    radial-gradient(ellipse at 50% 40%, #37135d 0%, transparent 55%),
-    linear-gradient(135deg, #080711, #100b25, #080711);
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse at 15% 20%, rgba(0,180,255,.22), transparent 45%),
+      radial-gradient(ellipse at 85% 75%, rgba(120,40,255,.23), transparent 45%),
+      linear-gradient(135deg,#080b16,#101a30,#090b18);
+    background-size: 200% 200%;
+    animation: bgMove 10s ease infinite alternate;
 }
+
+@keyframes bgMove {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+
+/* Glow circles */
 
 .glow {
-  position: absolute;
-  width: 350px;
-  height: 350px;
-  border-radius: 50%;
-  filter: blur(110px);
-  opacity: .5;
-  animation: glowMove 10s ease-in-out infinite alternate;
+    position: fixed;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: .35;
+    z-index: -1;
+    animation: float 8s ease-in-out infinite alternate;
 }
 
-.glow1 {
-  background: #8b24ff;
-  top: -150px;
-  left: -120px;
+.glow.one {
+    background: #007bff;
+    top: 5%;
+    left: -100px;
 }
 
-.glow2 {
-  background: #075bff;
-  bottom: -160px;
-  right: -100px;
-  animation-delay: 2s;
+.glow.two {
+    background: #792cff;
+    bottom: 0;
+    right: -100px;
+    animation-delay: 2s;
 }
 
-.glow3 {
-  background: #c000ff;
-  top: 40%;
-  right: 20%;
-  width: 170px;
-  height: 170px;
-  opacity: .2;
+@keyframes float {
+    from { transform: translateY(-30px); }
+    to { transform: translateY(70px); }
 }
 
-@keyframes glowMove {
-  to {
-    transform: translate(100px, 80px) scale(1.3);
-  }
-}
-
-.grid {
-  position: absolute;
-  inset: 0;
-  opacity: .10;
-  background-image:
-    linear-gradient(#9d7bff 1px, transparent 1px),
-    linear-gradient(90deg, #9d7bff 1px, transparent 1px);
-  background-size: 50px 50px;
-}
-
-.particles span {
-  position: absolute;
-  bottom: -20px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #c49aff;
-  box-shadow: 0 0 15px #a855f7;
-  animation: particleUp 12s linear infinite;
-}
-
-.particles span:nth-child(1) { left: 10%; }
-.particles span:nth-child(2) { left: 25%; animation-delay: 2s; }
-.particles span:nth-child(3) { left: 45%; animation-delay: 4s; }
-.particles span:nth-child(4) { left: 65%; animation-delay: 1s; }
-.particles span:nth-child(5) { left: 85%; animation-delay: 3s; }
-
-@keyframes particleUp {
-  0% { transform: translateY(0); opacity: 0; }
-  20% { opacity: 1; }
-  100% { transform: translateY(-110vh); opacity: 0; }
-}
+/* Main layout */
 
 .container {
-  min-height: 100vh;
-  max-width: 500px;
-  margin: auto;
-  padding: 35px 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 18px;
 }
+
+.main-card {
+    width: 100%;
+    max-width: 510px;
+    text-align: center;
+    padding: 42px 25px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 25px;
+    background: rgba(14,20,39,.78);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 80px rgba(0,0,0,.4);
+}
+
+/* Logo */
 
 .logo {
-  width: 145px;
-  height: 145px;
-  border-radius: 50%;
-  padding: 4px;
-  background: linear-gradient(135deg, #d08aff, #5835ff, #00c8ff);
-  box-shadow: 0 0 30px #873dff88;
-  margin-bottom: 30px;
-  animation: logoPulse 3s ease-in-out infinite;
-}
-
-.logo-inner {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  background: #130d25;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 46px;
-  font-weight: 900;
-  color: white;
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    font-size: 39px;
+    font-weight: 900;
+    letter-spacing: -3px;
+    color: white;
+    background: linear-gradient(135deg,#087bff,#753bff);
+    border: 3px solid rgba(255,255,255,.65);
+    box-shadow: 0 0 35px rgba(0,130,255,.5);
+    animation: logoPulse 3s infinite alternate;
 }
 
 @keyframes logoPulse {
-  50% { box-shadow: 0 0 55px #873dffaa; }
+    from { box-shadow: 0 0 15px rgba(0,130,255,.3); }
+    to { box-shadow: 0 0 40px rgba(100,70,255,.8); }
 }
 
-.small-title {
-  color: #c49aff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 4px;
-  margin-bottom: 15px;
-}
+/* Heading */
 
 h1 {
-  font-size: clamp(36px, 9vw, 54px);
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: -1px;
-  background: linear-gradient(90deg, #fff, #c4a5fd, #60a5fa);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+    font-size: clamp(31px, 7vw, 45px);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    background: linear-gradient(90deg,#fff,#54c8ff,#a88aff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-.description {
-  color: #b4aecb;
-  font-size: 13px;
-  line-height: 1.9;
-  max-width: 370px;
-  margin-top: 18px;
+.subtitle {
+    color: #aebbd1;
+    font-size: 13px;
+    margin-top: 14px;
+    line-height: 1.8;
 }
 
-.divider {
-  width: 85px;
-  height: 3px;
-  border-radius: 10px;
-  background: linear-gradient(90deg, #a855f7, #38bdf8);
-  margin: 27px auto;
+/* Info */
+
+.info {
+    margin: 28px 0;
+    padding: 15px;
+    border: 1px solid rgba(0,170,255,.3);
+    border-radius: 12px;
+    background: rgba(0,130,255,.09);
+    color: #d5e9ff;
+    font-size: 12px;
+    line-height: 1.8;
 }
 
-.notice {
-  width: 100%;
-  max-width: 350px;
-  background: #ffffff09;
-  border: 1px solid #ffffff20;
-  border-radius: 14px;
-  padding: 17px;
-  margin-bottom: 24px;
+/* CTA */
+
+.cta-wrap {
+    display: flex;
+    justify-content: center;
+    width: 100%;
 }
 
-.notice strong {
-  display: block;
-  color: #c49aff;
-  font-size: 13px;
-  margin-bottom: 6px;
+.telegram-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    max-width: 290px;
+    padding: 17px 22px;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    background: linear-gradient(100deg,#008cff,#6545ef);
+    box-shadow: 0 8px 30px rgba(0,130,255,.35);
+    transition: .3s ease;
 }
 
-.notice p {
-  font-size: 11px;
-  color: #aaa5c1;
-  line-height: 1.8;
+.telegram-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0,130,255,.55);
 }
 
-.cta {
-  width: 100%;
-  max-width: 290px;
-  min-height: 58px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 14px;
-  background: linear-gradient(110deg, #852bfa, #315dff);
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  box-shadow: 0 8px 30px #753cff55;
-  transition: .3s;
+.telegram-btn:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
-.cta:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px #753cff99;
+.telegram-btn svg {
+    width: 21px;
+    height: 21px;
+    fill: white;
+}
+
+/* Disclaimer */
+
+.disclaimer {
+    margin-top: 25px;
+    color: #929db3;
+    font-size: 11px;
+    line-height: 1.8;
 }
 
 .footer {
-  margin-top: 48px;
-  color: #77718f;
-  font-size: 10px;
-  letter-spacing: 3px;
+    margin-top: 28px;
+    color: #64738e;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
-@media(max-width: 480px) {
-  .logo {
-    width: 125px;
-    height: 125px;
-  }
-}
+/* Mobile */
 
-@media(prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-  }
+@media(max-width:480px) {
+    .main-card {
+        padding: 35px 19px;
+    }
+
+    .logo {
+        width: 100px;
+        height: 100px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="background">
-  <div class="glow glow1"></div>
-  <div class="glow glow2"></div>
-  <div class="glow glow3"></div>
-  <div class="grid"></div>
-
-  <div class="particles">
-    <span></span><span></span><span></span>
-    <span></span><span></span>
-  </div>
-</div>
+<div class="background"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
 
 <main class="container">
 
-  <div class="logo">
-    <div class="logo-inner">TK</div>
-  </div>
+    <section class="main-card">
 
-  <div class="small-title">WELCOME TO THE COMMUNITY</div>
+        <div class="logo">TK</div>
 
-  <h1>TRADE WITH<br>KUNAL</h1>
+        <h1>TRADE WITH KUNAL</h1>
 
-  <p class="description">
-    Explore financial education, market concepts
-    and responsible learning resources.
-  </p>
+        <p class="subtitle">
+            Trading Education • Market Knowledge • Learning Community
+        </p>
 
-  <div class="divider"></div>
+        <div class="info">
+            <strong>18+ ADVISORY</strong><br>
+            This community is intended for adults aged 18 and above.
+            Trading involves financial risk. Please learn before making
+            any financial decisions.
+        </div>
 
-  <div class="notice">
-    <strong>18+ INFORMATION</strong>
-    <p>
-      Financial markets involve risk.
-      Educational content only. No guaranteed
-      returns or financial outcomes.
-    </p>
-  </div>
+        <div class="cta-wrap">
+            <a
+              class="telegram-btn"
+              href="https://t.me/+G1EvFaX0Z3Y4YzE9"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Trade With Kunal Telegram invite">
 
-  <a class="cta"
-     href="https://www.investor.gov/"
-     target="_blank"
-     rel="noopener noreferrer">
-    Explore Learning Resources ↗
-  </a>
+                <svg viewBox="0 0 24 24">
+                    <path d="M9.04 15.47 8.67 20.7c.53 0 .76-.23 1.03-.5l2.47-2.36 5.12 3.75c.94.52 1.61.25 1.86-.87l3.37-15.8c.3-1.39-.5-1.93-1.4-1.6L1.9 10.3c-1.35.53-1.33 1.3-.23 1.64l4.92 1.53L18.02 6.1c.54-.36 1.03-.16.63.2z"/>
+                </svg>
 
-  <div class="footer">
-    TRADE WITH KUNAL
-  </div>
+                Telegram Channel
+            </a>
+        </div>
+
+        <p class="disclaimer">
+            Trading involves risk. No profits or returns are guaranteed.
+            Always do your own research and make informed decisions.
+        </p>
+
+        <div class="footer">
+            TRADE WITH KUNAL
+        </div>
+
+    </section>
 
 </main>
 
