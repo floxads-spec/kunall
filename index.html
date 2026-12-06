@@ -4,798 +4,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRADE WITH KUNAL | Official Community</title>
+<title>TRADE WITH KUNAL</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-:root {
-    --bg: #070a10;
-    --blue: #00c8ff;
-    --cyan: #00f0dc;
-    --text: #ffffff;
-    --muted: #9ba8b9;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Poppins', sans-serif;
-    overflow-x: hidden;
-}
-
-/* ANIMATED BACKGROUND */
-
-.background {
-    position: fixed;
-    inset: 0;
-    z-index: -5;
-    background:
-        radial-gradient(ellipse at 20% 20%,rgba(0,117,255,.17),transparent 40%),
-        radial-gradient(ellipse at 80% 75%,rgba(0,224,210,.13),transparent 40%),
-        linear-gradient(135deg,#060910,#0b1320,#080912);
-    background-size: 200% 200%;
-    animation: bgMove 12s ease infinite alternate;
-}
-
-@keyframes bgMove {
-    from { background-position: 0% 0%; }
-    to { background-position: 100% 100%; }
-}
-
-.background::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-    background-size: 50px 50px;
-    mask-image: linear-gradient(to bottom,black,transparent);
-}
-
-.glow {
-    position: fixed;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    filter: blur(110px);
-    opacity: .25;
-    z-index: -3;
-    pointer-events: none;
-}
-
-.glow.one {
-    background: #0077ff;
-    top: -150px;
-    left: -120px;
-    animation: glowMove 9s infinite alternate;
-}
-
-.glow.two {
-    background: #00d8ca;
-    right: -150px;
-    bottom: -120px;
-    animation: glowMove 11s infinite alternate-reverse;
-}
-
-@keyframes glowMove {
-    to { transform: translate(120px,150px); }
-}
-
-/* PARTICLES */
-
-.particles {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    overflow: hidden;
-}
-
-.particles i {
-    position: absolute;
-    bottom: -20px;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #42eaff;
-    box-shadow: 0 0 12px #00c8ff;
-    animation: rise linear infinite;
-}
-
-.particles i:nth-child(1) {left:8%;animation-duration:13s;}
-.particles i:nth-child(2) {left:24%;animation-duration:17s;animation-delay:2s;}
-.particles i:nth-child(3) {left:43%;animation-duration:15s;animation-delay:1s;}
-.particles i:nth-child(4) {left:62%;animation-duration:19s;}
-.particles i:nth-child(5) {left:79%;animation-duration:14s;animation-delay:3s;}
-.particles i:nth-child(6) {left:94%;animation-duration:16s;}
-
-@keyframes rise {
-    0% { transform:translateY(0); opacity:0; }
-    20% { opacity:1; }
-    100% { transform:translateY(-110vh); opacity:0; }
-}
-
-/* NAVBAR */
-
-.navbar {
-    height: 78px;
-    padding: 0 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    position: relative;
-    z-index: 5;
-    background: rgba(5,10,18,.45);
-    backdrop-filter: blur(12px);
-}
-
-.nav-logo {
-    font-family: 'Orbitron',sans-serif;
-    font-size: 17px;
-    font-weight: 900;
-    letter-spacing: 2px;
-}
-
-.nav-logo span {
-    color: var(--blue);
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-}
-
-.nav-link a {
-    text-decoration: none;
-    color: #c5d0df;
-    font-size: 12px;
-    transition: .3s;
-}
-
-.nav-link a:hover {
-    color: var(--blue);
-}
-
-.nav-cta {
-    padding: 11px 20px;
-    border: 1px solid rgba(0,200,255,.5);
-    border-radius: 5px;
-    color: #fff !important;
-    background: rgba(0,150,255,.12);
-}
-
-/* HERO SECTION */
-
-.hero {
-    min-height: 740px;
-    min-height: calc(100vh - 78px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 65px 20px;
-}
-
-.hero-content {
-    width: 100%;
-    max-width: 900px;
-}
-
-/* LOGO */
-
-.logo-wrap {
-    width: 145px;
-    height: 145px;
-    margin: 0 auto 35px;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.ring {
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(0,210,255,.65);
-    border-radius: 50%;
-    animation: spin 9s linear infinite;
-}
-
-.ring::after {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    top: 15px;
-    left: 20px;
-    background: #00eaff;
-    border-radius: 50%;
-    box-shadow: 0 0 15px #00eaff;
-}
-
-.ring.two {
-    inset: 10px;
-    border-color: rgba(0,240,220,.35);
-    animation-direction: reverse;
-    animation-duration: 13s;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.logo {
-    width: 110px;
-    height: 110px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 29px;
-    background: linear-gradient(145deg,#0879a8,#073c61,#071525);
-    border: 2px solid rgba(255,255,255,.65);
-    box-shadow: 0 0 35px rgba(0,190,255,.35);
-}
-
-.logo span {
-    font-family: 'Orbitron',sans-serif;
-    font-size: 40px;
-    font-weight: 900;
-    letter-spacing: -4px;
-    text-shadow: 0 0 20px #00dfff;
-}
-
-/* HERO TEXT */
-
-.label {
-    display: inline-block;
-    padding: 9px 18px;
-    border: 1px solid rgba(0,200,255,.35);
-    border-radius: 50px;
-    color: #79e4ff;
-    background: rgba(0,150,255,.08);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 22px;
-}
-
-h1 {
-    font-family: 'Orbitron',sans-serif;
-    font-size: clamp(38px,7vw,76px);
-    line-height: 1.15;
-    letter-spacing: -3px;
-    font-weight: 900;
-}
-
-h1 span {
-    display: block;
-    color: #00d9ff;
-    text-shadow: 0 0 35px rgba(0,200,255,.35);
-}
-
-.hero-description {
-    max-width: 600px;
-    margin: 22px auto 0;
-    color: #a8b8cb;
-    font-size: 13px;
-    line-height: 2;
-}
-
-/* TELEGRAM BUTTON */
-
-.button-wrap {
-    margin-top: 36px;
-    display: flex;
-    justify-content: center;
-}
-
-.telegram-btn {
-    width: 100%;
-    max-width: 320px;
-    min-height: 62px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 13px;
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    border-radius: 7px;
-    background: linear-gradient(100deg,#008bd2,#00bfc8);
-    border: 1px solid rgba(255,255,255,.3);
-    box-shadow: 0 0 30px rgba(0,190,255,.25);
-    transition: .3s ease;
-}
-
-.telegram-btn:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 0 45px rgba(0,190,255,.5);
-}
-
-.telegram-btn:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 4px;
-}
-
-.telegram-btn svg {
-    width: 23px;
-    height: 23px;
-    fill: white;
-}
-
-/* 18+ NOTIFICATION */
-
-.age-notice {
-    display: inline-flex;
-    align-items: center;
-    gap: 13px;
-    text-align: left;
-    margin-top: 32px;
-    padding: 14px 20px;
-    border: 1px solid rgba(255,190,100,.28);
-    background: rgba(255,160,50,.055);
-    border-radius: 8px;
-}
-
-.age-number {
-    font-family: 'Orbitron',sans-serif;
-    font-size: 22px;
-    font-weight: 900;
-    color: #ffcc83;
-}
-
-.age-copy strong {
-    font-size: 10px;
-    display: block;
-    color: #ffd49a;
-    letter-spacing: 1px;
-}
-
-.age-copy p {
-    font-size: 10px;
-    color: #a9b3c1;
-    margin-top: 4px;
-}
-
-/* SECTION COMMON */
-
-.section {
-    padding: 100px 7%;
-    position: relative;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.section-heading small {
-    color: var(--blue);
-    font-size: 10px;
-    letter-spacing: 4px;
-    font-weight: 700;
-}
-
-.section-heading h2 {
-    margin-top: 13px;
-    font-family: 'Orbitron',sans-serif;
-    font-size: clamp(25px,4vw,40px);
-    font-weight: 800;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 12px;
-}
-
-/* ABOUT */
-
-.about-grid {
-    max-width: 1050px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-}
-
-.about-panel {
-    padding: 35px;
-    border: 1px solid rgba(0,200,255,.18);
-    background: rgba(13,23,38,.65);
-    border-radius: 12px;
-    transition: .3s;
-}
-
-.about-panel:hover {
-    border-color: rgba(0,200,255,.55);
-    transform: translateY(-5px);
-}
-
-.about-panel h3 {
-    font-size: 19px;
-    margin-bottom: 15px;
-    color: #54ddff;
-}
-
-.about-panel p {
-    font-size: 12px;
-    line-height: 2;
-    color: #9eacbf;
-}
-
-/* FEATURES */
-
-.feature-grid {
-    max-width: 1050px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 20px;
-}
-
-.feature {
-    padding: 30px 22px;
-    text-align: center;
-    background: rgba(13,23,38,.7);
-    border: 1px solid rgba(255,255,255,.09);
-    border-radius: 10px;
-    transition: .3s;
-}
-
-.feature:hover {
-    transform: translateY(-7px);
-    border-color: rgba(0,200,255,.45);
-}
-
-.feature-icon {
-    font-size: 32px;
-    margin-bottom: 17px;
-}
-
-.feature h3 {
-    font-size: 15px;
-    margin-bottom: 10px;
-}
-
-.feature p {
-    color: #98a8bb;
-    font-size: 11px;
-    line-height: 1.9;
-}
-
-/* DISCLAIMER */
-
-.disclaimer {
-    max-width: 850px;
-    margin: auto;
-    padding: 30px;
-    background: rgba(255,170,50,.045);
-    border: 1px solid rgba(255,180,80,.2);
-    border-radius: 10px;
-    text-align: center;
-}
-
-.disclaimer h3 {
-    color: #ffcc83;
-    font-size: 15px;
-    margin-bottom: 12px;
-}
-
-.disclaimer p {
-    font-size: 11px;
-    line-height: 2;
-    color: #aab5c3;
-}
-
-/* BOTTOM CTA */
-
-.join-section {
-    text-align: center;
-    padding: 85px 20px;
-    background: radial-gradient(ellipse,rgba(0,150,255,.13),transparent 70%);
-}
-
-.join-section h2 {
-    font-family: 'Orbitron',sans-serif;
-    font-size: clamp(25px,5vw,43px);
-}
-
-.join-section p {
-    margin-top: 14px;
-    color: #a5b5c9;
-    font-size: 12px;
-}
-
-/* FOOTER */
-
-footer {
-    padding: 30px 7%;
-    text-align: center;
-    border-top: 1px solid rgba(255,255,255,.08);
-    color: #78889d;
-    font-size: 10px;
-    letter-spacing: 1px;
-    line-height: 2;
-}
-
-footer span {
-    color: var(--blue);
-}
-
-/* MOBILE */
-
-@media(max-width:700px) {
-    .navbar {
-        height: 68px;
-        padding: 0 18px;
-    }
-
-    .nav-logo {
-        font-size: 13px;
-    }
-
-    .nav-link {
-        gap: 0;
-    }
-
-    .nav-link a:not(.nav-cta) {
-        display: none;
-    }
-
-    .hero {
-        min-height: calc(100vh - 68px);
-        padding: 55px 17px;
-    }
-
-    .logo-wrap {
-        width: 125px;
-        height: 125px;
-        margin-bottom: 30px;
-    }
-
-    .logo {
-        width: 95px;
-        height: 95px;
-    }
-
-    .logo span {
-        font-size: 34px;
-    }
-
-    h1 {
-        font-size: clamp(33px,8vw,48px);
-        letter-spacing: -2px;
-    }
-
-    .hero-description {
-        font-size: 11px;
-    }
-
-    .section {
-        padding: 75px 18px;
-    }
-
-    .about-grid {
-        grid-template-columns: 1fr;
-        gap: 15px;
-    }
-
-    .feature-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .about-panel {
-        padding: 25px;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        animation: none !important;
-        transition: none !important;
-    }
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Poppins,sans-serif;
+ color:white;
+ background:#060b14;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";
+ position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 15% 20%,#006b9c66,transparent 35%),
+ radial-gradient(circle at 85% 80%,#00bba866,transparent 35%),
+ linear-gradient(135deg,#060b14,#101b2b,#060b14);
+ background-size:200% 200%;
+ animation:bg 10s infinite alternate;
+}
+@keyframes bg{to{background-position:100% 100%}}
+.grid{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:
+ linear-gradient(#ffffff09 1px,transparent 1px),
+ linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+ background-size:45px 45px;
+ mask-image:linear-gradient(to bottom,black,transparent);
+}
+nav{
+ height:70px;padding:0 7%;
+ display:flex;align-items:center;justify-content:space-between;
+ border-bottom:1px solid #ffffff18;
+ background:#07101bcc;
+}
+.brand{font-size:15px;font-weight:900;letter-spacing:2px}
+.brand span{color:#00d9ff}
+nav a{
+ color:#fff;text-decoration:none;font-size:11px;
+ border:1px solid #00cfff88;padding:9px 15px;border-radius:5px;
+}
+.hero{
+ min-height:calc(100vh - 70px);
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:45px 18px;
+}
+.content{max-width:720px}
+.logo{
+ width:125px;height:125px;border-radius:50%;
+ object-fit:cover;padding:4px;
+ border:2px solid #00d9ff;
+ box-shadow:0 0 30px #00cfff88;
+ margin-bottom:28px;
+}
+.tag{
+ display:inline-block;padding:8px 17px;border-radius:30px;
+ border:1px solid #00d9ff66;color:#74eaff;
+ font-size:10px;letter-spacing:3px;margin-bottom:20px;
+}
+h1{
+ font-size:clamp(36px,8vw,68px);
+ line-height:1.15;font-weight:900;
+}
+h1 span{
+ display:block;color:#00d9ff;
+ text-shadow:0 0 25px #00bfff66;
+}
+.desc{
+ max-width:530px;margin:18px auto;
+ color:#aab8c9;font-size:12px;line-height:2;
+}
+.cta{
+ display:inline-flex;align-items:center;justify-content:center;
+ margin-top:20px;padding:17px 35px;
+ background:linear-gradient(100deg,#008de0,#00c8bd);
+ color:white;text-decoration:none;font-size:12px;
+ font-weight:800;letter-spacing:1px;border-radius:6px;
+ box-shadow:0 0 25px #00bfff55;transition:.3s;
+}
+.cta:hover{transform:translateY(-4px);box-shadow:0 0 35px #00bfff99}
+.age{
+ margin:30px auto 0;padding:12px 18px;
+ display:table;border:1px solid #ffbd6744;
+ background:#ffbd670d;border-radius:7px;
+ color:#ffd49b;font-size:10px;line-height:1.8;
+}
+footer{
+ text-align:center;padding:22px 12px;
+ border-top:1px solid #ffffff18;
+ color:#8492a5;font-size:10px;line-height:2;
+}
+footer span{color:#00d9ff}
+@media(max-width:500px){
+ nav{padding:0 16px}
+ .brand{font-size:12px}
+ .hero{min-height:calc(100vh - 70px)}
+ .logo{width:110px;height:110px}
 }
 </style>
 </head>
 
 <body>
+<div class="grid"></div>
 
-<div class="background"></div>
-<div class="glow one"></div>
-<div class="glow two"></div>
-
-<div class="particles">
-    <i></i><i></i><i></i>
-    <i></i><i></i><i></i>
-</div>
-
-<!-- NAVIGATION -->
-
-<nav class="navbar">
-    <div class="nav-logo">TK<span>.</span> COMMUNITY</div>
-
-    <div class="nav-link">
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT</a>
-        <a href="#features">FEATURES</a>
-        <a class="nav-cta" href="#join">JOIN COMMUNITY</a>
-    </div>
+<nav>
+ <div class="brand">TRADE WITH <span>KUNAL</span></div>
+ <a href="https://t.me/+G1EvFaX0Z3Y4YzE9"
+ target="_blank" rel="noopener noreferrer">TELEGRAM</a>
 </nav>
 
-<!-- HERO -->
+<section class="hero">
+ <div class="content">
 
-<section class="hero" id="home">
+  <img class="logo"
+   src="YOUR_IMAGE_URL"
+   alt="Community logo">
 
-    <div class="hero-content">
+  <div class="tag">WELCOME TO OUR COMMUNITY</div>
 
-        <div class="logo-wrap">
-            <div class="ring"></div>
-            <div class="ring two"></div>
+  <h1>TRADE WITH <span>KUNAL</span></h1>
 
-            <div class="logo">
-                <span>TK</span>
-            </div>
-        </div>
+  <p class="desc">
+   Explore market knowledge, trading education
+   and financial learning in one community.
+  </p>
 
-        <div class="label">WELCOME TO OUR COMMUNITY</div>
-
-        <h1>
-            TRADE WITH
-            <span>KUNAL</span>
-        </h1>
-
-        <p class="hero-description">
-            Explore market knowledge, trading education and
-            financial learning in one community.
-        </p>
-
-        <div class="button-wrap">
-            <a class="telegram-btn"
-               href="https://t.me/+G1EvFaX0Z3Y4YzE9"
-               target="_blank"
-               rel="noopener noreferrer">
-
-                <svg viewBox="0 0 24 24">
-                    <path d="M9.04 15.47 8.67 20.7c.53 0 .76-.23 1.03-.5l2.47-2.36 5.12 3.75c.94.52 1.61.25 1.86-.87l3.37-15.8c.3-1.39-.5-1.93-1.4-1.6L1.9 10.3c-1.35.53-1.33 1.3-.23 1.64l4.92 1.53L18.02 6.1c.54-.36 1.03-.16.63.2z"/>
-                </svg>
-
-                TELEGRAM CHANNEL
-            </a>
-        </div>
-
-        <div class="age-notice">
-            <div class="age-number">18+</div>
-            <div class="age-copy">
-                <strong>AGE RESTRICTION</strong>
-                <p>Intended for adults aged 18 and above.</p>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- ABOUT -->
-
-<section class="section" id="about">
-
-    <div class="section-heading">
-        <small>ABOUT THE COMMUNITY</small>
-        <h2>WELCOME TO TRADE WITH KUNAL</h2>
-        <p>A space for learning and understanding financial markets.</p>
-    </div>
-
-    <div class="about-grid">
-
-        <div class="about-panel">
-            <h3>Our Community</h3>
-            <p>
-                Trade With Kunal is a community focused on
-                market education, trading concepts and financial
-                awareness. Members can explore learning resources
-                and exchange knowledge.
-            </p>
-        </div>
-
-        <div class="about-panel">
-            <h3>Learn Before You Trade</h3>
-            <p>
-                Understand market movements, learn about risk
-                management and develop your own informed approach.
-                Trading decisions should always be made responsibly.
-            </p>
-        </div>
-
-    </div>
-</section>
-
-<!-- FEATURES -->
-
-<section class="section" id="features">
-
-    <div class="section-heading">
-        <small>COMMUNITY HIGHLIGHTS</small>
-        <h2>EXPLORE & LEARN</h2>
-        <p>Build knowledge with responsible market education.</p>
-    </div>
-
-    <div class="feature-grid">
-
-        <div class="feature">
-            <div class="feature-icon">📊</div>
-            <h3>Market Knowledge</h3>
-            <p>Explore financial market concepts and learn how markets work.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">📚</div>
-            <h3>Trading Education</h3>
-            <p>Understand trading terminology, analysis and learning resources.</p>
-        </div>
-
-        <div class="feature">
-            <div class="feature-icon">🛡️</div>
-            <h3>Risk Awareness</h3>
-            <p>Learn why risk management and responsible decisions matter.</p>
-        </div>
-
-    </div>
-</section>
-
-<!-- DISCLAIMER -->
-
-<section class="section">
-    <div class="disclaimer">
-        <h3>18+ ADVISORY & RISK DISCLAIMER</h3>
-        <p>
-            This community is intended for adults aged 18 and above.
-            Trading and investing involve financial risk, including
-            the possibility of losing money. No profit or return is
-            guaranteed. Educational content is not personalized
-            financial advice. Always conduct independent research
-            before making financial decisions.
-        </p>
-    </div>
-</section>
-
-<!-- BOTTOM CTA -->
-
-<section class="join-section" id="join">
-    <h2>TRADE WITH KUNAL</h2>
-    <p>Explore the community and continue learning.</p>
-
-    <div class="button-wrap">
-        <a class="telegram-btn"
-           href="https://t.me/+G1EvFaX0Z3Y4YzE9"
-           target="_blank"
-           rel="noopener noreferrer">
-            JOIN TELEGRAM CHANNEL
-        </a>
-    </div>
-</section>
-
-<footer>
-    © 2026 <span>TRADE WITH KUNAL</span> · ALL RIGHTS RESERVED
-    <br>
-    EDUCATIONAL COMMUNITY · 18+ ONLY
-</footer>
-
-</body>
-</html>
-```
+  <a class="cta"
+   href="https://t.me/+G1EvFaX0Z3Y4YzE9"
+   target="_blank" rel="noopener noreferrer">
+   JOIN
