@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080713">
+<meta name="theme-color" content="#080711">
 <title>TRADE WITH KUNAL</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -18,105 +18,97 @@
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
-  background: #080713;
+  background: #080711;
   color: white;
   font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
 }
 
-.scene {
+.background {
   position: fixed;
   inset: 0;
-  z-index: -3;
-  overflow: hidden;
+  z-index: -2;
   background:
-    radial-gradient(ellipse at 50% 40%, #24104c 0%, transparent 55%),
-    linear-gradient(135deg, #080713, #100c25, #080713);
+    radial-gradient(ellipse at 50% 40%, #37135d 0%, transparent 55%),
+    linear-gradient(135deg, #080711, #100b25, #080711);
 }
 
-.orb {
+.glow {
   position: absolute;
-  width: 400px;
-  height: 400px;
+  width: 350px;
+  height: 350px;
   border-radius: 50%;
-  filter: blur(100px);
-  opacity: .45;
-  animation: float 12s ease-in-out infinite alternate;
+  filter: blur(110px);
+  opacity: .5;
+  animation: glowMove 10s ease-in-out infinite alternate;
 }
 
-.orb1 {
-  background: #8128ff;
-  top: -180px;
-  left: -150px;
+.glow1 {
+  background: #8b24ff;
+  top: -150px;
+  left: -120px;
 }
 
-.orb2 {
-  background: #005bff;
-  bottom: -200px;
+.glow2 {
+  background: #075bff;
+  bottom: -160px;
   right: -100px;
   animation-delay: 2s;
 }
 
-.orb3 {
-  background: #d000ff;
+.glow3 {
+  background: #c000ff;
   top: 40%;
-  left: 65%;
-  width: 220px;
-  height: 220px;
-  opacity: .18;
-  animation-delay: 4s;
+  right: 20%;
+  width: 170px;
+  height: 170px;
+  opacity: .2;
 }
 
-@keyframes float {
-  from { transform: translate(0,0) scale(1); }
-  to { transform: translate(100px,80px) scale(1.3); }
+@keyframes glowMove {
+  to {
+    transform: translate(100px, 80px) scale(1.3);
+  }
 }
 
 .grid {
   position: absolute;
   inset: 0;
-  opacity: .12;
+  opacity: .10;
   background-image:
-    linear-gradient(#a78bfa 1px, transparent 1px),
-    linear-gradient(90deg, #a78bfa 1px, transparent 1px);
-  background-size: 55px 55px;
-  mask-image: linear-gradient(to bottom, transparent, black, transparent);
+    linear-gradient(#9d7bff 1px, transparent 1px),
+    linear-gradient(90deg, #9d7bff 1px, transparent 1px);
+  background-size: 50px 50px;
 }
 
-.particles {
+.particles span {
   position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.particle {
-  position: absolute;
+  bottom: -20px;
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #bd9aff;
+  background: #c49aff;
   box-shadow: 0 0 15px #a855f7;
-  animation: rise linear infinite;
+  animation: particleUp 12s linear infinite;
 }
 
-.particle:nth-child(1) { left: 10%; animation-duration: 12s; }
-.particle:nth-child(2) { left: 25%; animation-duration: 17s; animation-delay: 2s; }
-.particle:nth-child(3) { left: 45%; animation-duration: 14s; animation-delay: 4s; }
-.particle:nth-child(4) { left: 65%; animation-duration: 18s; animation-delay: 1s; }
-.particle:nth-child(5) { left: 85%; animation-duration: 13s; animation-delay: 3s; }
+.particles span:nth-child(1) { left: 10%; }
+.particles span:nth-child(2) { left: 25%; animation-delay: 2s; }
+.particles span:nth-child(3) { left: 45%; animation-delay: 4s; }
+.particles span:nth-child(4) { left: 65%; animation-delay: 1s; }
+.particles span:nth-child(5) { left: 85%; animation-delay: 3s; }
 
-@keyframes rise {
-  from { transform: translateY(110vh); opacity: 0; }
+@keyframes particleUp {
+  0% { transform: translateY(0); opacity: 0; }
   20% { opacity: 1; }
-  to { transform: translateY(-100px); opacity: 0; }
+  100% { transform: translateY(-110vh); opacity: 0; }
 }
 
 .container {
-  width: 100%;
-  max-width: 520px;
   min-height: 100vh;
+  max-width: 500px;
   margin: auto;
-  padding: 45px 22px;
+  padding: 35px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -124,123 +116,125 @@ body {
   text-align: center;
 }
 
-.logo-wrap {
+.logo {
   width: 145px;
   height: 145px;
-  padding: 5px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #c084fc, #5145ff, #00c8ff);
-  box-shadow: 0 0 25px #8b5cf6, 0 0 65px #7135ff55;
-  animation: pulse 3s infinite;
+  padding: 4px;
+  background: linear-gradient(135deg, #d08aff, #5835ff, #00c8ff);
+  box-shadow: 0 0 30px #873dff88;
   margin-bottom: 30px;
+  animation: logoPulse 3s ease-in-out infinite;
 }
 
-.logo {
+.logo-inner {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: #130d27;
+  background: #130d25;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 43px;
+  font-size: 46px;
   font-weight: 900;
-  letter-spacing: -3px;
+  color: white;
 }
 
-@keyframes pulse {
-  50% { box-shadow: 0 0 45px #a855f7, 0 0 90px #7135ff77; }
+@keyframes logoPulse {
+  50% { box-shadow: 0 0 55px #873dffaa; }
 }
 
-.tag {
-  color: #c4a5fd;
+.small-title {
+  color: #c49aff;
   font-size: 11px;
-  letter-spacing: 4px;
   font-weight: 700;
+  letter-spacing: 4px;
   margin-bottom: 15px;
 }
 
 h1 {
-  font-size: clamp(35px, 9vw, 55px);
-  line-height: 1.15;
+  font-size: clamp(36px, 9vw, 54px);
   font-weight: 900;
-  letter-spacing: -1.5px;
-  background: linear-gradient(100deg, #ffffff, #c4a5fd, #60a5fa);
+  line-height: 1.15;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #fff, #c4a5fd, #60a5fa);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .description {
-  max-width: 390px;
-  color: #aaa5c1;
+  color: #b4aecb;
   font-size: 13px;
-  line-height: 2;
-  margin-top: 20px;
+  line-height: 1.9;
+  max-width: 370px;
+  margin-top: 18px;
 }
 
-.line {
-  width: 90px;
+.divider {
+  width: 85px;
   height: 3px;
   border-radius: 10px;
   background: linear-gradient(90deg, #a855f7, #38bdf8);
   margin: 27px auto;
 }
 
-.info {
+.notice {
   width: 100%;
   max-width: 350px;
-  padding: 18px;
-  border: 1px solid #ffffff18;
-  border-radius: 15px;
-  background: #ffffff08;
-  backdrop-filter: blur(12px);
-  margin-bottom: 25px;
+  background: #ffffff09;
+  border: 1px solid #ffffff20;
+  border-radius: 14px;
+  padding: 17px;
+  margin-bottom: 24px;
 }
 
-.info h3 {
-  font-size: 14px;
-  color: #c4a5fd;
-  margin-bottom: 7px;
+.notice strong {
+  display: block;
+  color: #c49aff;
+  font-size: 13px;
+  margin-bottom: 6px;
 }
 
-.info p {
-  color: #aaa5c1;
+.notice p {
   font-size: 11px;
+  color: #aaa5c1;
   line-height: 1.8;
 }
 
 .cta {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
   width: 100%;
   max-width: 290px;
   min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 14px;
+  background: linear-gradient(110deg, #852bfa, #315dff);
+  color: white;
   text-decoration: none;
   font-size: 14px;
   font-weight: 700;
-  color: white;
-  background: linear-gradient(110deg, #842bfa, #315dff);
   box-shadow: 0 8px 30px #753cff55;
-  transition: .3s ease;
+  transition: .3s;
 }
 
 .cta:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px #753cff88;
+  box-shadow: 0 12px 40px #753cff99;
 }
 
 .footer {
+  margin-top: 48px;
   color: #77718f;
   font-size: 10px;
   letter-spacing: 3px;
-  margin-top: 55px;
 }
 
 @media(max-width: 480px) {
-  .container { padding: 35px 20px; }
-  .logo-wrap { width: 125px; height: 125px; }
+  .logo {
+    width: 125px;
+    height: 125px;
+  }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -254,43 +248,41 @@ h1 {
 
 <body>
 
-<div class="scene">
-  <div class="orb orb1"></div>
-  <div class="orb orb2"></div>
-  <div class="orb orb3"></div>
+<div class="background">
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+  <div class="glow glow3"></div>
   <div class="grid"></div>
 
   <div class="particles">
-    <span class="particle"></span>
-    <span class="particle"></span>
-    <span class="particle"></span>
-    <span class="particle"></span>
-    <span class="particle"></span>
+    <span></span><span></span><span></span>
+    <span></span><span></span>
   </div>
 </div>
 
 <main class="container">
 
-  <div class="logo-wrap">
-    <div class="logo">TK</div>
+  <div class="logo">
+    <div class="logo-inner">TK</div>
   </div>
 
-  <div class="tag">WELCOME TO THE COMMUNITY</div>
+  <div class="small-title">WELCOME TO THE COMMUNITY</div>
 
   <h1>TRADE WITH<br>KUNAL</h1>
 
   <p class="description">
-    Learn about financial markets, trading concepts
-    and risk awareness through educational content.
+    Explore financial education, market concepts
+    and responsible learning resources.
   </p>
 
-  <div class="line"></div>
+  <div class="divider"></div>
 
-  <div class="info">
-    <h3>MARKET EDUCATION</h3>
+  <div class="notice">
+    <strong>18+ INFORMATION</strong>
     <p>
-      Educational information only. Trading involves
-      financial risk. No guaranteed returns or profits.
+      Financial markets involve risk.
+      Educational content only. No guaranteed
+      returns or financial outcomes.
     </p>
   </div>
 
@@ -301,9 +293,9 @@ h1 {
     Explore Learning Resources ↗
   </a>
 
-  <footer class="footer">
+  <div class="footer">
     TRADE WITH KUNAL
-  </footer>
+  </div>
 
 </main>
 
