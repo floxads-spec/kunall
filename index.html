@@ -6,133 +6,214 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TRADE WITH KUNAL</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- font-family:Poppins,sans-serif;
- color:white;
- background:#060b14;
+ background:#090909;color:#fff;
+ font-family:'DM Sans',sans-serif;
  overflow-x:hidden;
 }
 body:before{
- content:"";
- position:fixed;inset:0;z-index:-2;
+ content:"";position:fixed;inset:0;z-index:-2;
  background:
- radial-gradient(circle at 15% 20%,#006b9c66,transparent 35%),
- radial-gradient(circle at 85% 80%,#00bba866,transparent 35%),
- linear-gradient(135deg,#060b14,#101b2b,#060b14);
- background-size:200% 200%;
- animation:bg 10s infinite alternate;
+ radial-gradient(ellipse at 15% 35%,#a7793022,transparent 38%),
+ radial-gradient(ellipse at 90% 80%,#b18b4020,transparent 35%),
+ #090909;
 }
-@keyframes bg{to{background-position:100% 100%}}
-.grid{
- position:fixed;inset:0;z-index:-1;pointer-events:none;
- background-image:
- linear-gradient(#ffffff09 1px,transparent 1px),
- linear-gradient(90deg,#ffffff09 1px,transparent 1px);
- background-size:45px 45px;
- mask-image:linear-gradient(to bottom,black,transparent);
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ opacity:.16;pointer-events:none;
+ background-image:radial-gradient(#d8b66a 1px,transparent 1px);
+ background-size:35px 35px;
 }
-nav{
- height:70px;padding:0 7%;
+header{
+ width:100%;height:76px;padding:0 8%;
  display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid #ffffff18;
- background:#07101bcc;
+ border-bottom:1px solid #c6a15a30;
 }
-.brand{font-size:15px;font-weight:900;letter-spacing:2px}
-.brand span{color:#00d9ff}
-nav a{
- color:#fff;text-decoration:none;font-size:11px;
- border:1px solid #00cfff88;padding:9px 15px;border-radius:5px;
+.brand{
+ font-size:14px;font-weight:800;letter-spacing:3px;
+}
+.brand span{color:#d8b66a}
+.header-link{
+ color:#d8b66a;text-decoration:none;font-size:11px;
+ letter-spacing:1px;border:1px solid #d8b66a70;
+ padding:11px 19px;border-radius:3px;
 }
 .hero{
- min-height:calc(100vh - 70px);
+ min-height:calc(100vh - 76px);
  display:flex;align-items:center;justify-content:center;
- text-align:center;padding:45px 18px;
+ text-align:center;padding:65px 20px;
+ position:relative;
 }
-.content{max-width:720px}
+.hero:before{
+ content:"";position:absolute;
+ width:430px;height:430px;border:1px solid #d8b66a20;
+ border-radius:50%;pointer-events:none;
+ animation:rotate 30s linear infinite;
+}
+.hero:after{
+ content:"";position:absolute;
+ width:350px;height:350px;border:1px dashed #d8b66a25;
+ border-radius:50%;pointer-events:none;
+ animation:rotate 24s linear infinite reverse;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.content{position:relative;z-index:1;max-width:760px}
+.logo-frame{
+ width:142px;height:142px;margin:0 auto 30px;
+ padding:5px;border:1px solid #d8b66a;
+ border-radius:50%;box-shadow:0 0 40px #c69b4b22;
+}
 .logo{
- width:125px;height:125px;border-radius:50%;
- object-fit:cover;padding:4px;
- border:2px solid #00d9ff;
- box-shadow:0 0 30px #00cfff88;
- margin-bottom:28px;
+ width:100%;height:100%;object-fit:cover;
+ border-radius:50%;display:block;
 }
-.tag{
- display:inline-block;padding:8px 17px;border-radius:30px;
- border:1px solid #00d9ff66;color:#74eaff;
- font-size:10px;letter-spacing:3px;margin-bottom:20px;
+.eyebrow{
+ color:#d8b66a;font-size:10px;
+ letter-spacing:5px;font-weight:700;
+ margin-bottom:22px;
 }
 h1{
- font-size:clamp(36px,8vw,68px);
- line-height:1.15;font-weight:900;
+ font-family:'Playfair Display',serif;
+ font-size:clamp(43px,8vw,82px);
+ line-height:1.05;font-weight:900;
 }
 h1 span{
- display:block;color:#00d9ff;
- text-shadow:0 0 25px #00bfff66;
+ display:block;color:#d8b66a;
 }
-.desc{
- max-width:530px;margin:18px auto;
- color:#aab8c9;font-size:12px;line-height:2;
+.line{
+ width:75px;height:2px;background:#d8b66a;
+ margin:26px auto;
+}
+.description{
+ max-width:510px;margin:auto;
+ color:#aaa;font-size:13px;line-height:2;
 }
 .cta{
  display:inline-flex;align-items:center;justify-content:center;
- margin-top:20px;padding:17px 35px;
- background:linear-gradient(100deg,#008de0,#00c8bd);
- color:white;text-decoration:none;font-size:12px;
- font-weight:800;letter-spacing:1px;border-radius:6px;
- box-shadow:0 0 25px #00bfff55;transition:.3s;
+ gap:12px;margin-top:32px;padding:17px 30px;
+ min-width:260px;background:#d8b66a;color:#111;
+ text-decoration:none;font-size:12px;
+ font-weight:800;letter-spacing:1.5px;
+ border:1px solid #e7ca88;border-radius:3px;
+ transition:.3s;
 }
-.cta:hover{transform:translateY(-4px);box-shadow:0 0 35px #00bfff99}
+.cta:hover{
+ background:#f0d28e;transform:translateY(-4px);
+ box-shadow:0 12px 35px #d8b66a30;
+}
+.telegram-icon{font-size:20px}
 .age{
- margin:30px auto 0;padding:12px 18px;
- display:table;border:1px solid #ffbd6744;
- background:#ffbd670d;border-radius:7px;
- color:#ffd49b;font-size:10px;line-height:1.8;
+ display:table;margin:28px auto 0;
+ color:#b9a987;font-size:10px;
+ letter-spacing:1px;border:1px solid #d8b66a40;
+ padding:10px 17px;
+}
+.about{
+ padding:75px 20px;text-align:center;
+ border-top:1px solid #d8b66a25;
+ background:#ffffff04;
+}
+.about h2{
+ font-family:'Playfair Display',serif;
+ font-size:30px;color:#d8b66a;
+}
+.about p{
+ max-width:600px;margin:15px auto 0;
+ font-size:12px;line-height:2;color:#999;
 }
 footer{
- text-align:center;padding:22px 12px;
- border-top:1px solid #ffffff18;
- color:#8492a5;font-size:10px;line-height:2;
+ border-top:1px solid #d8b66a25;
+ padding:23px 15px;text-align:center;
+ font-size:10px;line-height:2;color:#777;
 }
-footer span{color:#00d9ff}
-@media(max-width:500px){
- nav{padding:0 16px}
- .brand{font-size:12px}
- .hero{min-height:calc(100vh - 70px)}
- .logo{width:110px;height:110px}
+footer span{color:#d8b66a}
+@media(max-width:600px){
+ header{padding:0 17px;height:65px}
+ .brand{font-size:11px;letter-spacing:2px}
+ .header-link{font-size:9px;padding:9px 12px}
+ .hero{min-height:calc(100vh - 65px);padding:55px 18px}
+ .hero:before{width:310px;height:310px}
+ .hero:after{width:260px;height:260px}
+ .logo-frame{width:118px;height:118px}
+ .eyebrow{font-size:9px;letter-spacing:3px}
+ h1{font-size:clamp(42px,12vw,60px)}
+ .description{font-size:11px}
+ .cta{min-width:240px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 
 <body>
-<div class="grid"></div>
 
-<nav>
- <div class="brand">TRADE WITH <span>KUNAL</span></div>
- <a href="https://t.me/+G1EvFaX0Z3Y4YzE9"
- target="_blank" rel="noopener noreferrer">TELEGRAM</a>
-</nav>
+<header>
+ <div class="brand">TK <span>COMMUNITY</span></div>
+ <a class="header-link"
+ href="https://t.me/+G1EvFaX0Z3Y4YzE9"
+ target="_blank" rel="noopener noreferrer">
+ TELEGRAM ↗
+ </a>
+</header>
 
-<section class="hero">
- <div class="content">
+<main>
+ <section class="hero">
+  <div class="content">
 
-  <img class="logo"
-   src="YOUR_IMAGE_URL"
-   alt="Community logo">
+   <div class="logo-frame">
+    <img class="logo"
+     src="YOUR_DIRECT_IMAGE_URL"
+     alt="Trade With Kunal logo">
+   </div>
 
-  <div class="tag">WELCOME TO OUR COMMUNITY</div>
+   <div class="eyebrow">THE OFFICIAL COMMUNITY</div>
 
-  <h1>TRADE WITH <span>KUNAL</span></h1>
+   <h1>
+    TRADE WITH
+    <span>KUNAL.</span>
+   </h1>
 
-  <p class="desc">
-   Explore market knowledge, trading education
-   and financial learning in one community.
+   <div class="line"></div>
+
+   <p class="description">
+    Discover market education, trading concepts
+    and financial knowledge. Learn, explore and
+    make informed decisions.
+   </p>
+
+   <a class="cta"
+    href="https://t.me/+G1EvFaX0Z3Y4YzE9"
+    target="_blank" rel="noopener noreferrer">
+    <span class="telegram-icon">➤</span>
+    JOIN TELEGRAM CHANNEL
+   </a>
+
+   <div class="age">18+ ONLY · TRADING INVOLVES FINANCIAL RISK</div>
+
+  </div>
+ </section>
+
+ <section class="about">
+  <h2>ABOUT THE COMMUNITY</h2>
+  <p>
+   A space to explore financial markets, understand
+   trading concepts and improve market awareness.
+   No guaranteed profits or returns.
   </p>
+ </section>
+</main>
 
-  <a class="cta"
-   href="https://t.me/+G1EvFaX0Z3Y4YzE9"
-   target="_blank" rel="noopener noreferrer">
-   JOIN
+<footer>
+ © 2026 <span>TRADE WITH KUNAL</span> · ALL RIGHTS RESERVED
+ <br>Educational content only. Not financial advice.
+</footer>
+
+</body>
+</html>
+```
